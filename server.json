@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.ohlc/mcp",
+  "title": "OHLC.io Market Data",
+  "description": "Stock market data for AI agents: prices, quotes, fundamentals, filings and news.",
+  "version": "1.0.1",
+  "websiteUrl": "https://ohlc.io/docs/mcp",
+  "icons": [
+    {
+      "src": "https://api.ohlc.io/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://api.ohlc.io/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    },
+    {
+      "src": "https://api.ohlc.io/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.ohlc.io/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional for OAuth clients (OAuth 2.1 with dynamic client registration). Otherwise send 'Bearer <OHLC API key>'.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/ohlc-io/ohlc-mcp",
+    "source": "github"
+  }
+}
