@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ohlc": {
+      "serverUrl": "https://api.ohlc.io/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:OHLC_API_KEY}"
+      }
+    }
+  }
+}

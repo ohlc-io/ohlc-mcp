@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ohlc": {
+      "type": "http",
+      "url": "https://api.ohlc.io/mcp"
+    }
+  }
+}
