@@ -1,5 +1,7 @@
 # OHLC.io MCP server
 
+[![ohlc-io/ohlc-mcp MCP server](https://glama.ai/mcp/servers/ohlc-io/ohlc-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ohlc-io/ohlc-mcp)
+
 [![mcptry](https://mcptry.com/badge/io.ohlc/mcp)](https://mcptry.com/servers/io.ohlc/mcp)
 
 Connect Claude, Cursor, ChatGPT, Windsurf and other [Model Context Protocol](https://modelcontextprotocol.io) clients to [OHLC.io](https://ohlc.io) stock market data: prices and bars, delayed quotes, fundamentals, dividends and splits, SEC filings, news and more.
