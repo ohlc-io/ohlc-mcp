@@ -11,15 +11,15 @@ Connect Claude, Cursor, ChatGPT, Windsurf and other [Model Context Protocol](htt
 | **Server URL** | `https://api.ohlc.io/mcp` |
 | **Transport** | Streamable HTTP |
 | **Authentication** | OAuth 2.1 with dynamic client registration, or `Authorization: Bearer <OHLC_API_KEY>` |
-| **Tools** | 70, all read-only |
+| **Tools** | Up to 70 read-only tools, depending on plan and permissions |
 | **Official MCP Registry** | [`io.ohlc/mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=io.ohlc) |
 | **Setup docs** | [ohlc.io/docs/mcp](https://ohlc.io/docs/mcp) |
 
 > **Data delay:** Exchange quotes are delayed at least 15 minutes. OHLC.io does not provide real-time or consolidated SIP data. Daily bars are end-of-day values, and intraday bars are delayed. Do not present OHLC.io prices as live.
 
-**Plan requirement:** MCP is included on the Developer, Pro, Commercial and Scale plans. The Free plan can call the REST API but not the MCP server (it receives `403 mcp-not-entitled`). Which datasets and how much history you can read still depends on your plan; for example, intraday bars and news need Pro or above. See [pricing](https://ohlc.io/pricing).
+**Free includes 10 successful MCP data calls per UTC day** for personal use. You can try daily bars, delayed quotes and SEC filings. Setup, tool discovery and `get_api_documentation` do not count toward the 10 calls. See [credits and limits](#credits-and-limits).
 
-This repository contains setup instructions and copy-paste configuration examples. The MCP server itself is hosted by OHLC.io at `https://api.ohlc.io/mcp`; there is nothing to install or run locally.
+OHLC.io hosts the server. Choose your client under [Setup](#setup) to connect without installing a local server.
 
 ## Authentication
 
@@ -153,16 +153,16 @@ Clients that support remote MCP OAuth can omit `headers` and sign in instead.
 
 ## Verify the connection
 
-Save the server and refresh your client's tool list. You should see tools such as `get_quotes`, `get_eod_prices`, `get_news` and `get_api_documentation`. Try:
+Refresh your client's tool list with `tools/list`. The tools you see depend on your plan, workspace permissions and API key scopes. Try these prompts in order.
 
-1. "Explain the OHLC quotes endpoint and its parameters."
-2. "Get the latest available quote for XNAS:AAPL."
+1. “Use OHLC’s `get_api_documentation` to explain the parameters for daily prices.” This checks the connection without using credits or a data call.
+2. “Use OHLC’s `get_eod_prices` to show the five most recent daily closing prices for XNAS:AAPL in descending date order.” One successful request uses one MCP data call and the credits for the matching REST request.
 
-Opening `https://api.ohlc.io/mcp` in a browser is not a connection test; use an MCP client to initialize the server and list its tools.
+Opening the server URL in a browser does not test the MCP connection.
 
 ## Tools
 
-The server exposes **70 tools, all annotated read-only**: one tool per OHLC.io data endpoint, plus `get_api_documentation`. Data access depends on your plan and coverage.
+The [tool catalog](https://ohlc.io/specs/mcp-tools.json) lists 69 data tools and one documentation tool. All are read-only. Each data tool has a minimum plan and example arguments.
 
 ### Documentation
 | Tool | Description |
@@ -291,14 +291,17 @@ The server exposes **70 tools, all annotated read-only**: one tool per OHLC.io d
 
 ## Credits and limits
 
-Tool calls cost the same credits as the matching REST endpoint and share your account's daily credits and rate limits. Setup, tool discovery and `get_api_documentation` are free.
+Data tools cost the same credits as their REST endpoints. REST and MCP share account credits and rate limits. Setup, `tools/list` and `get_api_documentation` use no credits or MCP data calls.
+
+- **Free** includes 25,000 credits, up to 100 distinct U.S. stocks or ETFs across REST and MCP, and 10 successful MCP data calls per UTC day. Daily limits reset at 00:00 UTC.
+- **Paid plans** have no separate daily MCP call cap. Credits, rate limits, dataset access and available history still depend on your [plan](https://ohlc.io/pricing). Intraday stock bars and news require Pro or higher.
 
 ## Troubleshooting
 
-- **401:** Reconnect the application (OAuth), or check the API key in your header.
-- **403:** Check your plan and workspace access. MCP requires Developer or above. API-key connections also enforce key scopes and IP allowlists.
-- **429:** Wait for the `Retry-After` interval. REST and MCP share account limits, including documentation calls.
-- **Tools missing:** Refresh the server's tool list in your client.
+- **401** — Reconnect through OAuth or check the API key in your authorization header.
+- **403** — Check dataset access and workspace permissions. For API keys, also check scopes and IP allowlists.
+- **429** — Follow `Retry-After`. If the error is `daily-mcp-limit`, the Free allowance resets at 00:00 UTC. You can still use REST within your remaining account limits.
+- **Missing tools** — Refresh the tool list and check the minimum plan in the [catalog](https://ohlc.io/specs/mcp-tools.json).
 
 ## Official MCP Registry
 
